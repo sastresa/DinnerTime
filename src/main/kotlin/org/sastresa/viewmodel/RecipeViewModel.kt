@@ -7,7 +7,4 @@ data class RecipeViewModel(
     val matchedIngredients: List<String> = emptyList(),
     val instructions: List<String> = emptyList(),
     val sourceUrl: String? = null,
-) {
-    val hasInstructions: Boolean = instructions.isNotEmpty()
-    val hasSourceUrl: Boolean = !sourceUrl.isNullOrBlank()
-}
+)
