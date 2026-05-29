@@ -35,7 +35,13 @@ class SearchRecipesUseCase(
     private fun parseIngredients(ingredientsInput: String): List<String> =
         ingredientsInput
             .split(",")
-            .map { it.trim().lowercase() }
+            .map { ingredient ->
+                ingredient
+                    .trim()
+                    .lowercase()
+                    .replace(Regex("[^a-z0-9\\s-]"), "")
+                    .replace(Regex("\\s+"), " ")
+            }
             .filter { it.isNotBlank() }
             .distinct()
 
