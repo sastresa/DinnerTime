@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="page">
+    <h1>Recipe Finder</h1>
+
+    <form action="/search" method="get" class="search-form">
+        <label for="ingredients">Ingredients at home</label>
+        <input
+            id="ingredients"
+            name="ingredients"
+            type="text"
+            value="{{viewModel.ingredientsInput}}"
+            placeholder="egg, rice, tomato">
+        <button type="submit">Find recipes</button>
+    </form>
+
+    {{#viewModel.hasIngredients}}
+        <section>
+            <h2>Your ingredients</h2>
+            <ul class="ingredients-list">
+                {{#viewModel.ingredients}}
+                    <li>{{.}}</li>
+                {{/viewModel.ingredients}}
+            </ul>
+        </section>
+    {{/viewModel.hasIngredients}}
+
+    {{#viewModel.hasRecipes}}
+        <section>
+            <h2>Matching recipes</h2>
+            <ul class="recipe-list">
+                {{#viewModel.recipes}}
+                    <li>
+                        <h3><a href="/recipes/{{id}}">{{title}}</a></h3>
+                        <p>Matched: {{#matchedIngredients}}{{.}} {{/matchedIngredients}}</p>
+                    </li>
+                {{/viewModel.recipes}}
+            </ul>
+        </section>
+    {{/viewModel.hasRecipes}}
+
+    {{#viewModel.hasSearched}}
+        {{^viewModel.hasRecipes}}
+            <p>No matching recipes found.</p>
+        {{/viewModel.hasRecipes}}
+    {{/viewModel.hasSearched}}
+</main>
+</body>
+</html>

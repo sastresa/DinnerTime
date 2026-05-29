@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{recipe.title}}</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="page">
+    <p><a href="/">Back to search</a></p>
+    <h1>{{recipe.title}}</h1>
+
+    <section>
+        <h2>Ingredients</h2>
+        <ul>
+            {{#recipe.ingredients}}
+                <li>{{.}}</li>
+            {{/recipe.ingredients}}
+        </ul>
+    </section>
+
+    {{#recipe.hasInstructions}}
+        <section>
+            <h2>Instructions</h2>
+            <ol>
+                {{#recipe.instructions}}
+                    <li>{{.}}</li>
+                {{/recipe.instructions}}
+            </ol>
+        </section>
+    {{/recipe.hasInstructions}}
+
+    {{#recipe.hasSourceUrl}}
+        <p>Source: <a href="{{recipe.sourceUrl}}">{{recipe.sourceUrl}}</a></p>
+    {{/recipe.hasSourceUrl}}
+</main>
+</body>
+</html>
