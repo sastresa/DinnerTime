@@ -39,7 +39,7 @@ class SearchRecipesUseCase(
                 ingredient
                     .trim()
                     .lowercase()
-                    .replace(Regex("[^a-z0-9\\s-]"), "")
+                    .replace(Regex("[^a-z\\s-]"), "")
                     .replace(Regex("\\s+"), " ")
             }
             .filter { it.isNotBlank() }
