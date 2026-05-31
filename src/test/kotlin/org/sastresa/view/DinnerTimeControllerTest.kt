@@ -17,9 +17,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
     properties = [
         "spring.datasource.url=jdbc:h2:mem:recipe_controller_test",
         "spring.datasource.driver-class-name=org.h2.Driver",
-        "spring.jpa.hibernate.ddl-auto=create-drop",
-        "app.import-on-startup=false",
-    ],
+        "spring.jpa.hibernate.ddl-auto=create-drop"],
 )
 @AutoConfigureMockMvc
 class DinnerTimeControllerTest {

@@ -6,7 +6,7 @@
 
 Deliver a prototype web application to answer the above problem statement.
 
-__✅ Must have's__
+__ Must have's__
 
 - A back-end with Ruby on Rails (If you don't know Ruby on Rails, refer to the FAQ)
 - A PostgreSQL relational database
@@ -20,11 +20,11 @@ __🚫 Don'ts__
 
 ## Deliverable
 
-- The codebase should be pushed on the current GitHub private repository.
-- 2 or 3 user stories that address the statement in your repo's `README.md`.
-- The application accessible online (a personal server, fly.io or something else). If you can't deploy your app online, refer to the FAQ)
-- Submission of the above via [this form](https://forms.gle/siH7Rezuq2V1mUJGA).
-- If you're on Mac, make sure your browser has [permission to share the screen](https://support.apple.com/en-al/guide/mac-help/mchld6aa7d23/mac).
+✅- The codebase should be pushed on the current GitHub private repository.
+✅- 2 or 3 user stories that address the statement in your repo's `README.md`.
+✅- The application accessible online (a personal server, fly.io or something else). If you can't deploy your app online, refer to the FAQ)
+✅- Submission of the above via [this form](https://forms.gle/siH7Rezuq2V1mUJGA).
+✅- If you're on Mac, make sure your browser has [permission to share the screen](https://support.apple.com/en-al/guide/mac-help/mchld6aa7d23/mac).
 
 
 ## Data
@@ -93,3 +93,23 @@ For each tool, briefly explain:
 
 Note: While AI can be a valuable assistant, interviewers will assess your ability to understand the entire codebase, explain key technical choices, and effectively answer technical questions about improvements. We expect candidates to use AI as a supportive tool rather than having it generate the complete solution. AI should supplement your coding process, not replace your critical thinking and hands-on development work.
 </details>
+
+## Solution
+
+### User Stories
+1. As a user, I want to enter the ingredients that I have in my fridge to find recipes with those ingredients
+2. As a user, I want to see the list of recipes that match the ingredients from my fridge
+3. As a user, I want to see the details of the recipe to cook it with the ingredients from my fridge
+
+### Online application
+https://sastresa-production.up.railway.app/
+
+### Use of AI tools
+
+I used ChatGPT/Codex as coding assistant during the assignment.
+
+I used it mainly for:
+- Troubleshoot with Spring Boot, PostgreSQL and Railway deployment
+- Review error messages and understand cause of failures
+- Get suggestions about which HTML framework to use with simple dynamic content
+- Get suggestions about which platform to use to deploy the assignment

@@ -2,5 +2,4 @@ package org.sastresa.data
 
 import org.springframework.data.jpa.repository.JpaRepository
 
-interface RecipeRepository: JpaRepository<RecipeEntity, Long> {
-}
+interface RecipeRepository: JpaRepository<RecipeEntity, Long>
