@@ -43,8 +43,8 @@ class ImportRecipesUseCase(
             title = title,
             ingredients = ingredients.joinToString("\n"),
             normalizedIngredients = ingredients.joinToString(" ") { it.lowercase() },
-            instructions = listValue("instructions", "directions").joinToString("\n").ifBlank { null },
-            sourceUrl = stringValue("url", "source", "sourceUrl"),
+            instructions = listValue("cuisine").joinToString("\n").ifBlank { null },
+            sourceUrl = stringValue("image"),
         )
     }
 
