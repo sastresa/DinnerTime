@@ -1,115 +1,143 @@
-# Problem statement
+# DinnerTime
 
-### _It's dinner time!_ Create an application that helps users find the most relevant recipes that they can prepare with the ingredients that they have at home
+DinnerTime is a small recipe finder web app. Users enter ingredients they already have at home, and the app suggests recipes from a bundled recipe dataset.
 
-## Objective
+I built this project as a backend-focused prototype and as a way to experiment with **Kotlin for backend development**. My goal was to keep the app simple, learn more about Spring Boot with Kotlin, and avoid adding frontend complexity that was not needed for the core use case.
 
-Deliver a prototype web application to answer the above problem statement.
+## Live Demo
 
-__ Must have's__
-
-- A back-end with Ruby on Rails (If you don't know Ruby on Rails, refer to the FAQ)
-- A PostgreSQL relational database
-- A well-thought user experience
-
-__🚫 Don'ts__
-
-- Excessive effort in styling
-- Features which don't directly answer the above statement
-- Over-engineer your prototype
-
-## Deliverable
-
-✅- The codebase should be pushed on the current GitHub private repository.
-✅- 2 or 3 user stories that address the statement in your repo's `README.md`.
-✅- The application accessible online (a personal server, fly.io or something else). If you can't deploy your app online, refer to the FAQ)
-✅- Submission of the above via [this form](https://forms.gle/siH7Rezuq2V1mUJGA).
-✅- If you're on Mac, make sure your browser has [permission to share the screen](https://support.apple.com/en-al/guide/mac-help/mchld6aa7d23/mac).
-
-
-## Data
-
-Please start from the following dataset to perform the assignment:
-[english-language recipes](https://pennylane-interviewing-assets-20220328.s3.eu-west-1.amazonaws.com/recipes-en.json.gz) scraped from www.allrecipes.com with [recipe-scrapers](https://github.com/hhursev/recipe-scrapers)
-
-Download it with this command if the above link doesn't work:
-```sh textWrap
-wget https://pennylane-interviewing-assets-20220328.s3.eu-west-1.amazonaws.com/recipes-en.json.gz && gzip -dc recipes-en.json.gz > recipes-en.json
-```
-
-## FAQ
-
-<details>
-<summary><i>I'm a back-end developer or don't know React, what do I do?</i></summary>
-
-Just make the simplest UI, style isn't important and server rendered HTML pages will do!
-</details>
-
-<details>
-<summary><i>Can I have a time extension for the test?</i></summary>
-
-No worries, we know that unforeseen events happen, simply reach out to the recruiter you've been
-talking with to discuss this.
-</details>
-
-<details>
-<summary><i>Can I transform the dataset before seeding it in the DB</i></summary>
-
-Absolutely, feel free to post-process the dataset as needed to fit your needs.
-</details>
-
-<details>
-<summary><i>Should I rather implement option X or option Y</i></summary>
-
-That decision is up to you and part of the challenge. Please document your choice
-to be able to explain your reflexion and choice to your interviewer for the
-challenge debrief.
-</details>
-
-<details>
-<summary><i>Do I really have to deploy the application online?</i></summary>
-Deploying the application does ensure a smooth interview experience by allowing interviewers to test your code live. However, you should not overinvest time (or money) on this if you really can't figure it. You can alternatively provide demo videos as a worst case option, as interviewers won't checkout and run the application to cover for missing demo or online version. In case you don't have an online application, please make sure everything is working smoothly
-locally before your debrief interview.
-  
-</details>
-
-<details>
-<summary><i>I don't know <b>Ruby on Rails</b></i></summary>
-
-That probably means you're applying for a managerial position, so it's fine to
-pick another language of your choice to perform this task.
-</details>
-
-<details>
-
-
-<summary><i>Can I use AI tools?</b></i></summary>
-
-You are free to use AI tools to assist you in completing this case study. To maintain transparency, please document which AI tools you used during the assignment.
-
-For each tool, briefly explain:
-- The main tasks or problems for which you used it.
-- How you validated and refined any AI-generated code.
-
-Note: While AI can be a valuable assistant, interviewers will assess your ability to understand the entire codebase, explain key technical choices, and effectively answer technical questions about improvements. We expect candidates to use AI as a supportive tool rather than having it generate the complete solution. AI should supplement your coding process, not replace your critical thinking and hands-on development work.
-</details>
-
-## Solution
-
-### User Stories
-1. As a user, I want to enter the ingredients that I have in my fridge to find recipes with those ingredients
-2. As a user, I want to see the list of recipes that match the ingredients from my fridge
-3. As a user, I want to see the details of the recipe to cook it with the ingredients from my fridge
-
-### Online application
 https://sastresa-production.up.railway.app/
 
-### Use of AI tools
+## What It Does
 
-I used ChatGPT/Codex as coding assistant during the assignment.
+- Lets users enter ingredients as comma-separated text.
+- Normalizes the input so searches are more forgiving.
+- Shows the parsed ingredient list back to the user.
+- Ranks recipes by the number of matching ingredients.
+- Shows recipe details with ingredients and instructions when available.
+- Imports recipe data from a bundled `recipes-en.json` file into PostgreSQL.
 
-I used it mainly for:
-- Troubleshoot with Spring Boot, PostgreSQL and Railway deployment
-- Review error messages and understand cause of failures
-- Get suggestions about which HTML framework to use with simple dynamic content
-- Get suggestions about which platform to use to deploy the assignment
+## User Stories
+
+1. As a hungry user, I want to enter the ingredients I already have at home so that I can find recipes I can cook without shopping.
+2. As a user, I want to see the ingredients I entered as a list so that I can confirm the app searched with the right items.
+3. As a user, I want to see matching recipes ranked by relevance so that I can quickly choose a recipe based on what I have available.
+
+## Tech Stack
+
+- Kotlin
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Mustache server-rendered HTML
+- Gradle
+- Docker / Docker Compose
+- Railway for deployment
+
+## Architecture
+
+The project uses a lightweight layered structure:
+
+```text
+Controller
+-> Use Case
+-> Repository
+-> PostgreSQL
+-> View Model
+-> Mustache template
+```
+
+Main parts:
+
+- `DinnerTimeController`: handles web routes.
+- `SearchRecipesUseCase`: parses user input and ranks matching recipes.
+- `GetRecipeUseCase`: loads one recipe for the detail page.
+- `ImportRecipesUseCase`: imports the bundled JSON dataset.
+- `RecipeRepository`: Spring Data JPA repository.
+- `RecipeEntity`: database model.
+- `HomeViewModel` and `RecipeViewModel`: data prepared for the templates.
+
+## Local Setup
+
+Start PostgreSQL:
+
+```bash
+docker compose up -d postgres
+```
+
+Run the app:
+
+```bash
+./gradlew bootRun
+```
+
+Open:
+
+```text
+http://localhost:8080
+```
+
+Run tests:
+
+```bash
+./gradlew test
+```
+
+## Configuration
+
+The app uses local defaults, but can also read deployment environment variables:
+
+```properties
+server.port=${PORT:8080}
+spring.datasource.url=${DATABASE_URL:jdbc:postgresql://localhost:5432/dinnertime}
+spring.datasource.username=${PGUSER:postgres}
+spring.datasource.password=${PGPASSWORD:postgres}
+```
+
+On startup, the app imports recipes from `src/main/resources/recipes-en.json` when the database is empty.
+
+## Deployment
+
+The app is deployed on Railway using the included `Dockerfile`.
+
+Railway needs a PostgreSQL service and a JDBC-style `DATABASE_URL`, for example:
+
+```text
+jdbc:postgresql://<host>:<port>/<database>
+```
+
+## Known Limitations
+
+- Ingredient matching is simple text matching.
+- Plurals and synonyms are not fully handled.
+- The ranking treats all matched ingredients equally.
+- There are no user accounts or saved pantry lists.
+- The UI is intentionally minimal.
+
+## Future Improvements
+
+- Better ingredient normalization, including plurals and quantities.
+- Ignore or down-rank common pantry ingredients like salt, water, and oil.
+- Show match counts or match percentage.
+- Add filters for cooking time, category, or cuisine.
+- Improve the empty state and visual design.
+- Use PostgreSQL full-text search or ingredient tables for larger datasets.
+
+## AI Usage
+
+I used ChatGPT/Codex as a coding assistant during the project.
+
+I used it mainly to:
+
+- discuss simple architecture options for a Kotlin/Spring Boot prototype
+- troubleshoot Spring Boot, PostgreSQL, and Railway deployment issues
+- review error messages and understand the cause of failures
+- get suggestions for tests and small refactorings
+
+I validated and refined the generated suggestions by:
+
+- reading and adapting the code before keeping it
+- running the automated test suite with `./gradlew test`
+- manually testing the app in the browser
+- checking that the app worked locally with PostgreSQL
+- deploying it to Railway and verifying the public app URL
